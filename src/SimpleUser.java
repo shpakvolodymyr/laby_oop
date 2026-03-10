@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class SimpleUser extends User {
+public class SimpleUser extends User{
     private final ArrayList<Video> uploaded_video;
 
     public Scanner sc = new Scanner(System.in);
@@ -11,10 +11,10 @@ public class SimpleUser extends User {
         this.uploaded_video = new ArrayList<>();
     }
 
-    public void upload_video(AllVideo SystemAV,Video SystemV) {
-        Video v = SystemV.CreateVideo();
+    public void upload_video(AllVideo SystemAV, VideoService SystemVS) {
+        Video v = SystemVS.CreateVideo();
         this.uploaded_video.add(v);
-        SystemAV.uploadVideo(v, username);
+        SystemAV.addVideo(v, username);
     }
 
     public void ShowVideoFromUser() {
@@ -34,7 +34,7 @@ public class SimpleUser extends User {
                 return i;
             }
         }
-        return i;
+        return -1;
     }
 
     public void DeleteVideoUSer(String nameVideo, AllVideo SystemAV) {
@@ -44,20 +44,22 @@ public class SimpleUser extends User {
     }
 
     @Override
-    public void Delete_User(String username,UserArray SystemUA,AllVideo SystemAV) {
+    public void Delete_User(String username, UserArray SystemUA, AllVideo SystemAV) {
         if (SystemUA.GetIndexUser(username) == -1) {
             System.out.println("Wrong username");
             return;
         }
-        for (int i = 0; i < SystemAV.get_size(); i++) {
-            if (SystemAV.get_video_username(i).equals(username)) {
-                SystemAV.Delete_video(i);
-                i--;
-            }
-        }
         while (!sc.nextLine().equals(SystemUA.getSimpleUserPassword(username))) {
             System.out.println("Wrong password");
         }
-        SystemUA.Delete_user(username);
+        SystemUA.Delete_user(username,SystemUA,SystemAV);
+    }
+
+    public void likeVideo(Video v){
+        v.addLike(this);
+    }
+
+    public void removeLikeVideo(Video v){
+        v.removeLike(this);
     }
 }

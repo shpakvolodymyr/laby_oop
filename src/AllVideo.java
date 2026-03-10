@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class AllVideo {
-    private static class Video_User {
+    private class Video_User {
         Video video;
         String username;
 
@@ -11,9 +11,9 @@ public class AllVideo {
         }
     }
 
-    private final static ArrayList<Video_User> allVideo = new ArrayList<>();
+    public final static ArrayList<Video_User> allVideo = new ArrayList<>();
 
-    public void uploadVideo(Video NewVideo, String username) {
+    public void addVideo(Video NewVideo, String username) {
         allVideo.add(new Video_User(NewVideo, username));
     }
 
@@ -59,5 +59,15 @@ public class AllVideo {
 
     public String get_video_username(int index) {
         return AllVideo.allVideo.get(index).username;
+    }
+
+    public void removeLikeByUser(SimpleUser cur){
+        for (Video_User videoUser : allVideo) {
+            for (int j = 0; j < videoUser.video.likedUser.size(); j++) {
+                if (videoUser.video.likedUser.get(j).equals(cur)) {
+                    cur.removeLikeVideo(videoUser.video);
+                }
+            }
+        }
     }
 }

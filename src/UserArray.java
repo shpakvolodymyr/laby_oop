@@ -29,7 +29,7 @@ public class UserArray {
                 return admin;
             }
         }
-            System.out.println("Account not found, try another name");
+        System.out.println("Account not found, try another name");
         return null;
     }
 
@@ -73,7 +73,7 @@ public class UserArray {
                 return simpleuser;
             }
         }
-            System.out.println("Account not found, try another name");
+        System.out.println("Account not found, try another name");
         return null;
     }
 
@@ -86,7 +86,19 @@ public class UserArray {
         return null;
     }
 
-    public void Delete_user(String username) {
-        AllSimpleUser.remove(GetIndexUser(username));
+    public void Delete_user(String username,UserArray SystemUA,AllVideo SystemAV) {
+        if (SystemUA.GetIndexUser(username) == -1) {
+            System.out.println("Wrong username");
+            return;
+        }
+        for (int i = 0; i < SystemAV.get_size(); i++) {
+            if (SystemAV.get_video_username(i).equals(username)) {
+                SystemAV.Delete_video(i);
+                i--;
+            }
+        }
+        int index=GetIndexUser(username);
+        SystemAV.removeLikeByUser(AllSimpleUser.get(index));
+        AllSimpleUser.remove(index);
     }
 }
